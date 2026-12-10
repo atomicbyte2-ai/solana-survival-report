@@ -24,10 +24,10 @@ Every number is computed from snapshots committed in [`data/`](data/). Nothing i
 GitHub Actions (hourly)
   └─ collector/collect.py
        1. CoinGecko onchain: newest Solana pools        → data/pools/YYYY-MM-DD.jsonl
-       2. Solana RPC: read each token's mint account     (mint / freeze authority, supply, Token-2022)
-       3. CoinGecko onchain: token info                  (dev holding %, socials, launchpad)
+       2. CoinGecko onchain: token info                  (Solana mint / freeze authority, holders, dev %, socials)
+       3. optional Solana RPC (SOLANA_RPC_URL)           (mint account + largest holders read directly)
        4. Re-check pools that hit a 1h/6h/24h/72h/7d age → data/checks/YYYY-MM-DD.jsonl
-          (+ at 24h/7d: mint authorities again and top-10 holder share via Solana RPC)
+          (+ at 24h/7d: mint / freeze authority again and top-10 holder share)
   └─ analysis/backfill.py (on demand, Analyst plan)
        megafilter: Solana pools created ~7-8 days ago (sampled per hour slice)
        + hourly OHLCV candles → activity at 1h/6h/24h/72h/7d    → data/retro/YYYY-MM-DD.jsonl

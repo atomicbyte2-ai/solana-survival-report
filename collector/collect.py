@@ -26,7 +26,7 @@ else:
     CG_HEADERS = {}
     CG_SPACING = 2.2  # public API: ~30 calls/min
 RPC = os.environ.get("SOLANA_RPC_URL", "").strip()  # optional: your own RPC for direct mint-account reads
-NEW_POOL_PAGES = int(os.environ.get("NEW_POOL_PAGES", "3"))
+NEW_POOL_PAGES = int(os.environ.get("NEW_POOL_PAGES") or (10 if KEY else 3))  # 20 pools per page
 CHECKPOINTS_H = [1, 6, 24, 72, 168]
 TRACK_DAYS = 8
 UA = {"User-Agent": "solana-survival-report/1.0 (+github)", "Accept": "application/json"}
