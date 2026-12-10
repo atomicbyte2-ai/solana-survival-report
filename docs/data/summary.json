@@ -1,0 +1,150 @@
+{
+ "generated_at": "2026-12-10T14:59:02Z",
+ "collecting_since": "2026-12-10T14:55:44Z",
+ "last_run": {
+  "last_run_at": "2026-12-10T14:59:02Z",
+  "source": "geckoterminal-public",
+  "new_pools": 41,
+  "checks": 0,
+  "seconds": 85.6
+ },
+ "definitions": {
+  "alive": "liquidity >= $1,000 and >= 10 trades in the last 6h",
+  "rugged": "liquidity fell >= 90% from its launch/peak level (launch >= $1k)",
+  "traded": "pool reached >= $1,000 liquidity at launch or by the 1h check"
+ },
+ "totals": {
+  "pools_seen": 61,
+  "tokens_seen": 56,
+  "pools_with_real_liquidity": 35,
+  "checks": 0
+ },
+ "survival_curve": [
+  {
+   "h": 1,
+   "checked": 0,
+   "alive": 0,
+   "alive_pct": null,
+   "rugged_pct": null
+  },
+  {
+   "h": 6,
+   "checked": 0,
+   "alive": 0,
+   "alive_pct": null,
+   "rugged_pct": null
+  },
+  {
+   "h": 24,
+   "checked": 0,
+   "alive": 0,
+   "alive_pct": null,
+   "rugged_pct": null
+  },
+  {
+   "h": 72,
+   "checked": 0,
+   "alive": 0,
+   "alive_pct": null,
+   "rugged_pct": null
+  },
+  {
+   "h": 168,
+   "checked": 0,
+   "alive": 0,
+   "alive_pct": null,
+   "rugged_pct": null
+  }
+ ],
+ "breakdown_checkpoint_h": 1,
+ "by_dex": [],
+ "by_quote": [],
+ "by_launch_liquidity": [],
+ "risk_flags": [
+  {
+   "flag": "Mint authority still live",
+   "share_of_new_tokens_pct": 0.0,
+   "with": {
+    "checked": 0,
+    "alive_pct": null
+   },
+   "without": {
+    "checked": 0,
+    "alive_pct": null
+   }
+  },
+  {
+   "flag": "Freeze authority still live",
+   "share_of_new_tokens_pct": 1.6,
+   "with": {
+    "checked": 0,
+    "alive_pct": null
+   },
+   "without": {
+    "checked": 0,
+    "alive_pct": null
+   }
+  },
+  {
+   "flag": "Token-2022 mint",
+   "share_of_new_tokens_pct": 93.4,
+   "with": {
+    "checked": 0,
+    "alive_pct": null
+   },
+   "without": {
+    "checked": 0,
+    "alive_pct": null
+   }
+  },
+  {
+   "flag": "Dev holds > 10% at launch",
+   "share_of_new_tokens_pct": 8.2,
+   "with": {
+    "checked": 0,
+    "alive_pct": null
+   },
+   "without": {
+    "checked": 0,
+    "alive_pct": null
+   }
+  },
+  {
+   "flag": "No website / X / Telegram",
+   "share_of_new_tokens_pct": 55.7,
+   "with": {
+    "checked": 0,
+    "alive_pct": null
+   },
+   "without": {
+    "checked": 0,
+    "alive_pct": null
+   }
+  },
+  {
+   "flag": "Launch liquidity < $5k",
+   "share_of_new_tokens_pct": 88.5,
+   "with": {
+    "checked": 0,
+    "alive_pct": null
+   },
+   "without": {
+    "checked": 0,
+    "alive_pct": null
+   }
+  }
+ ],
+ "survivor_top10_holder_median_pct": null,
+ "new_pools_per_day": {
+  "2026-12-10": 61
+ },
+ "dex_mix": {
+  "pump-fun": 43,
+  "meteora-damm-v2": 7,
+  "meteora-dbc": 5,
+  "pumpswap": 3,
+  "raydium": 2,
+  "fluxbeam": 1
+ },
+ "survivors": []
+}
