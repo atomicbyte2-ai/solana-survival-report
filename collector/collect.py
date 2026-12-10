@@ -20,12 +20,12 @@ KEY = os.environ.get("COINGECKO_API_KEY", "").strip()
 if KEY:
     CG_BASE = "https://pro-api.coingecko.com/api/v3/onchain"
     CG_HEADERS = {"x-cg-pro-api-key": KEY}
-    CG_SPACING = 0.25
+    CG_SPACING = float(os.environ.get("CG_SPACING", "0.25"))
 else:
     CG_BASE = "https://api.geckoterminal.com/api/v2"
     CG_HEADERS = {}
     CG_SPACING = 2.2  # public API: ~30 calls/min
-RPC = os.environ.get("SOLANA_RPC_URL", "").strip() or "https://api.mainnet-beta.solana.com"
+RPC = os.environ.get("SOLANA_RPC_URL", "").strip()  # optional: your own RPC for direct mint-account reads
 NEW_POOL_PAGES = int(os.environ.get("NEW_POOL_PAGES", "3"))
 CHECKPOINTS_H = [1, 6, 24, 72, 168]
 TRACK_DAYS = 8
@@ -46,7 +46,13 @@ def parse(s):
     return dt.datetime.strptime(s[:19], "%Y-%m-%dT%H:%M:%S").replace(tzinfo=dt.timezone.utc)
 
 
+STOPPED = set()  # hosts that answered HTTP 429: no more calls to them this run
+
+
 def http(url, data=None, headers=None, tries=4):
+    host = url.split("/")[2]
+    if host in STOPPED:
+        return None
     for i in range(tries):
         try:
             req = urllib.request.Request(url, data=data, headers={**UA, **(headers or {})})
@@ -55,7 +61,11 @@ def http(url, data=None, headers=None, tries=4):
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
-            wait = 15 * (i + 1) if e.code == 429 else 3 * (i + 1)
+            if e.code == 429:  # rate limited: stop using this provider for the rest of the run
+                print(f"  http 429 from {host}: no more calls to it this run", file=sys.stderr)
+                STOPPED.add(host)
+                return None
+            wait = 3 * (i + 1)
             print(f"  http {e.code} {url[:90]} retry in {wait}s", file=sys.stderr)
             time.sleep(wait)
         except Exception as e:  # network hiccup
@@ -74,6 +84,8 @@ def cg(path):
 
 
 def rpc(method, params):
+    if not RPC:
+        return None
     body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
     time.sleep(0.4)
     r = http(RPC, data=body, headers={"Content-Type": "application/json"})
@@ -210,7 +222,24 @@ def token_info(mint):
         "categories": a.get("categories") or [],
         "is_honeypot": a.get("is_honeypot"),
         "launchpad_completed": lp.get("completed"),
+        # Solana mint-account fields as reported by CoinGecko onchain ("yes"/"no")
+        "mint_authority": a.get("mint_authority"),
+        "freeze_authority": a.get("freeze_authority"),
+        "holders_count": (a.get("holders") or {}).get("count"),
+        "holders_distribution": (a.get("holders") or {}).get("distribution_percentage"),
     }
+
+
+def yn(v):
+    return {"yes": True, "no": False}.get(str(v).lower()) if v is not None else None
+
+
+def account_from_info(ti):
+    """Mint/freeze authority from CoinGecko token info when no Solana RPC is configured."""
+    if not ti or (ti.get("mint_authority") is None and ti.get("freeze_authority") is None):
+        return None
+    return {"mint_authority_live": yn(ti.get("mint_authority")),
+            "freeze_authority_live": yn(ti.get("freeze_authority")), "source": "coingecko"}
 
 
 def main():
@@ -251,10 +280,10 @@ def main():
     accounts = mint_accounts(mints) if mints else {}
     info_cache = {}
     for p in fresh:
-        p["mint_account"] = accounts.get(p["mint"])
         if p["mint"] not in info_cache:
             info_cache[p["mint"]] = token_info(p["mint"])
         p["token_info"] = info_cache[p["mint"]]
+        p["mint_account"] = accounts.get(p["mint"]) or account_from_info(p["token_info"])
     append(DATA / "pools", fresh)
     for p in fresh:
         known[p["pool"]] = p
@@ -285,10 +314,17 @@ def main():
         row = {"pool": addr, "checkpoint_h": cp, "checked_at": iso(t0),
                "age_h": round(age_h, 2), "found": m is not None, "metrics": m}
         if cp in (24, 168):
-            row["mint_account"] = auth.get(p["mint"])
             acc = p.get("mint_account") or {}
-            if m and (m.get("reserve_usd") or 0) >= 1000 and acc.get("supply"):
-                row["holders"] = holder_concentration(p["mint"], addr, acc["supply"], acc.get("decimals"))
+            if auth.get(p["mint"]):
+                row["mint_account"] = auth[p["mint"]]
+                if m and (m.get("reserve_usd") or 0) >= 1000 and acc.get("supply"):
+                    row["holders"] = holder_concentration(p["mint"], addr, acc["supply"], acc.get("decimals"))
+            elif m and (m.get("reserve_usd") or 0) >= 1000:
+                ti = token_info(p["mint"])  # refresh authorities + holder distribution from CoinGecko
+                row["mint_account"] = account_from_info(ti)
+                dist = (ti or {}).get("holders_distribution") or {}
+                row["holders"] = {"top10_pct": f(dist.get("top_10")), "count": (ti or {}).get("holders_count"),
+                                  "distribution": dist, "source": "coingecko"}
         checks.append(row)
     append(DATA / "checks", checks)
 

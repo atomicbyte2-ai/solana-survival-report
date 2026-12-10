@@ -28,6 +28,9 @@ GitHub Actions (hourly)
        3. CoinGecko onchain: token info                  (dev holding %, socials, launchpad)
        4. Re-check pools that hit a 1h/6h/24h/72h/7d age → data/checks/YYYY-MM-DD.jsonl
           (+ at 24h/7d: mint authorities again and top-10 holder share via Solana RPC)
+  └─ analysis/backfill.py (on demand, Analyst plan)
+       megafilter: Solana pools created ~7-8 days ago (sampled per hour slice)
+       + hourly OHLCV candles → activity at 1h/6h/24h/72h/7d    → data/retro/YYYY-MM-DD.jsonl
   └─ analysis/build.py → docs/data/summary.json
 GitHub Pages serves docs/index.html (static, no backend)
 ```
@@ -40,20 +43,24 @@ CoinGecko onchain data is the backbone of the report:
 |---|---|
 | `GET /networks/solana/new_pools` | Discover newly created Solana pools every hour (pool, DEX, base/quote token, launch liquidity, volume, trades). |
 | `GET /networks/solana/pools/multi/{addresses}` | Batch re-check up to 30 pools at each survival checkpoint (liquidity, FDV, volume, buys/sells). |
-| `GET /networks/solana/tokens/{address}/info` | Launch features per token: developer holding %, website/X/Telegram presence, GT score, honeypot flag, launchpad graduation. |
+| `GET /networks/solana/tokens/{address}/info` | Launch features per token: mint / freeze authority, holder count and top-10 distribution, developer holding %, website/X/Telegram presence, GT score, honeypot flag, launchpad graduation. |
+| `GET /pools/megafilter` (Analyst+) | Retro cohort: list Solana pools by creation age (`pool_created_hour_min/max`) to measure 7-day survival without waiting a week. |
+| `GET /networks/solana/pools/{address}/ohlcv/hour` | Hourly USD volume history for each retro pool → was it still trading at 6h, 24h, 72h, 7d? |
 
 Without a key the collector uses the public GeckoTerminal API (CoinGecko's onchain data, ~30 calls/min). Setting `COINGECKO_API_KEY` switches the same paths to `https://pro-api.coingecko.com/api/v3/onchain` with the `x-cg-pro-api-key` header for higher limits.
 
 ## How Solana is used
 
-The report reads Solana mainnet directly over JSON-RPC, so the risk flags are verified on-chain rather than taken from a third party:
+The whole report is about Solana: every row is a Solana DEX pool and every token is a Solana SPL / Token-2022 mint.
 
-- `getMultipleAccounts` (jsonParsed) on each token **mint**: is the **mint authority** still live (more supply can be printed)? Is the **freeze authority** still live (holders can be frozen)? Is it a **Token-2022** mint, and which extensions does it use? Authorities are read at launch and again at 24h and 7 days, so the report can see which teams revoke later.
-- `getTokenLargestAccounts` plus `getMultipleAccounts` on the largest token accounts: **top-1 / top-10 holder share**, excluding token accounts owned by the pool itself.
+- **Solana onchain pools.** New pools on PumpSwap, pump.fun bonding curves, Raydium, Meteora (DBC / DLMM / DAMM), Orca and others, read from CoinGecko's onchain Solana network (`networks/solana`), re-checked as they age.
+- **Mint-account risk flags.** For every token the report records whether the **mint authority** (more supply can be printed) and **freeze authority** (holders can be frozen) are still live, and whether it is a **Token-2022** mint. These are Solana mint-account fields, read at launch and again at 24h and 7 days so the report sees which teams revoke later.
+- **Holder concentration.** Top-10 holder share of the token supply at 24h and 7 days.
+- **Optional direct RPC mode.** Set `SOLANA_RPC_URL` to your own RPC endpoint and the collector reads the mint accounts itself (`getMultipleAccounts`, jsonParsed) and computes top-10 holders with `getTokenLargestAccounts`, excluding token accounts owned by the pool. Without it, the same Solana fields come from CoinGecko's onchain token info.
 
 ## Run it yourself
 
-Requirements: Python 3.10+ (standard library only, no `pip install`).
+Requirements: Python 3.10+ (standard library only, no `pip install`). A CoinGecko API key is recommended (the retro backfill needs Analyst plan or above).
 
 ```bash
 git clone https://github.com/atomicbyte2-ai/solana-survival-report
@@ -61,6 +68,7 @@ cd solana-survival-report
 cp .env.example .env          # optional: add COINGECKO_API_KEY / SOLANA_RPC_URL
 set -a; . ./.env; set +a      # load the optional settings
 python collector/collect.py   # one snapshot (≈1–3 min on the public API)
+python analysis/backfill.py --min-age 170 --max-age 194   # optional: 7-day retro cohort (needs key)
 python analysis/build.py      # rebuild docs/data/summary.json
 python -m http.server -d docs 8000   # open http://localhost:8000
 ```
@@ -77,7 +85,7 @@ To run your own hourly copy, fork the repo, enable Actions and Pages (branch `ma
 
 ## Data attribution
 
-On-chain market data provided by [GeckoTerminal](https://www.geckoterminal.com/?utm_source=solana-survival-report&utm_medium=referral) / [CoinGecko API](https://www.coingecko.com/en/api?utm_source=solana-survival-report&utm_medium=referral). Mint account and holder data from Solana mainnet RPC.
+On-chain data powered by [GeckoTerminal](https://www.geckoterminal.com/?utm_source=solana-survival-report&utm_medium=referral) via the [CoinGecko API](https://www.coingecko.com/en/api?utm_source=solana-survival-report&utm_medium=referral). The dashboard shows the GeckoTerminal logo next to every data section, per the CoinGecko attribution guide. Not affiliated with or endorsed by CoinGecko.
 
 ## License
 

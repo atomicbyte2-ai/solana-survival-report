@@ -1,12 +1,58 @@
 {
- "generated_at": "2026-12-10T14:59:02Z",
+ "retro": {
+  "definition": "active = >= $1,000 USD volume in the 6h before that age (hourly candles); universe = pools that traded >= $1,000 in their first hour (so 1h = 100% by construction)",
+  "pools_sampled": 20,
+  "pools_traded": 12,
+  "created_between": [
+   "2026-12-03T13:05:44Z",
+   "2026-12-03T13:07:54Z"
+  ],
+  "curve": [
+   {
+    "h": 1,
+    "checked": 12,
+    "alive": 12,
+    "alive_pct": 100.0
+   },
+   {
+    "h": 6,
+    "checked": 12,
+    "alive": 1,
+    "alive_pct": 8.3
+   },
+   {
+    "h": 24,
+    "checked": 12,
+    "alive": 1,
+    "alive_pct": 8.3
+   },
+   {
+    "h": 72,
+    "checked": 12,
+    "alive": 0,
+    "alive_pct": 0.0
+   },
+   {
+    "h": 168,
+    "checked": 12,
+    "alive": 0,
+    "alive_pct": 0.0
+   }
+  ],
+  "mint_authority_live_pct": 0.0,
+  "alive_now_pct": 0.0,
+  "median_age_h": 170.03,
+  "by_dex_7d": [],
+  "by_launchpad_7d": []
+ },
+ "generated_at": "2026-12-10T15:17:23Z",
  "collecting_since": "2026-12-10T14:55:44Z",
  "last_run": {
-  "last_run_at": "2026-12-10T14:59:02Z",
-  "source": "geckoterminal-public",
-  "new_pools": 41,
+  "last_run_at": "2026-12-10T15:17:23Z",
+  "source": "coingecko-pro",
+  "new_pools": 195,
   "checks": 0,
-  "seconds": 85.6
+  "seconds": 254.1
  },
  "definitions": {
   "alive": "liquidity >= $1,000 and >= 10 trades in the last 6h",
@@ -14,9 +60,9 @@
   "traded": "pool reached >= $1,000 liquidity at launch or by the 1h check"
  },
  "totals": {
-  "pools_seen": 61,
-  "tokens_seen": 56,
-  "pools_with_real_liquidity": 35,
+  "pools_seen": 310,
+  "tokens_seen": 292,
+  "pools_with_real_liquidity": 182,
   "checks": 0
  },
  "survival_curve": [
@@ -75,7 +121,7 @@
   },
   {
    "flag": "Freeze authority still live",
-   "share_of_new_tokens_pct": 1.6,
+   "share_of_new_tokens_pct": 0.3,
    "with": {
     "checked": 0,
     "alive_pct": null
@@ -87,7 +133,7 @@
   },
   {
    "flag": "Token-2022 mint",
-   "share_of_new_tokens_pct": 93.4,
+   "share_of_new_tokens_pct": 33.9,
    "with": {
     "checked": 0,
     "alive_pct": null
@@ -99,7 +145,7 @@
   },
   {
    "flag": "Dev holds > 10% at launch",
-   "share_of_new_tokens_pct": 8.2,
+   "share_of_new_tokens_pct": 5.2,
    "with": {
     "checked": 0,
     "alive_pct": null
@@ -111,7 +157,7 @@
   },
   {
    "flag": "No website / X / Telegram",
-   "share_of_new_tokens_pct": 55.7,
+   "share_of_new_tokens_pct": 57.4,
    "with": {
     "checked": 0,
     "alive_pct": null
@@ -123,7 +169,7 @@
   },
   {
    "flag": "Launch liquidity < $5k",
-   "share_of_new_tokens_pct": 88.5,
+   "share_of_new_tokens_pct": 90.3,
    "with": {
     "checked": 0,
     "alive_pct": null
@@ -136,15 +182,19 @@
  ],
  "survivor_top10_holder_median_pct": null,
  "new_pools_per_day": {
-  "2026-12-10": 61
+  "2026-12-10": 310
  },
  "dex_mix": {
-  "pump-fun": 43,
-  "meteora-damm-v2": 7,
-  "meteora-dbc": 5,
-  "pumpswap": 3,
-  "raydium": 2,
-  "fluxbeam": 1
+  "pump-fun": 227,
+  "meteora-damm-v2": 26,
+  "meteora-dbc": 21,
+  "pumpswap": 20,
+  "fluxbeam": 4,
+  "raydium": 3,
+  "raydium-launchlab": 3,
+  "orca": 3,
+  "bags-fm": 2,
+  "raydium-clmm": 1
  },
  "survivors": []
 }

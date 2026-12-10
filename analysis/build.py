@@ -142,7 +142,44 @@ def main():
     first = min((p["first_seen_at"] for p in universe), default=None)
     last_run = json.loads((DATA / "last_run.json").read_text()) if (DATA / "last_run.json").exists() else {}
 
+    # retro cohort (analysis/backfill.py): volume-based activity reconstructed from hourly candles
+    retro_rows = {r["pool"]: r for r in load("retro")} if (DATA / "retro").exists() else {}
+    RETRO_MIN_VOL = 1000.0
+    rtraded = [r for r in retro_rows.values()
+               if ((r.get("vol6h_at") or {}).get("1") or 0) >= RETRO_MIN_VOL]
+    retro_curve = []
+    for cp in CHECKPOINTS:
+        elig = [r for r in rtraded if (r.get("age_h") or 0) >= cp]
+        act = sum(1 for r in elig if ((r.get("vol6h_at") or {}).get(str(cp)) or 0) >= RETRO_MIN_VOL)
+        retro_curve.append({"h": cp, "checked": len(elig), "alive": act, "alive_pct": pct(act, len(elig))})
+    def retro_groups(rows, keyfn, cp=168):
+        g = defaultdict(lambda: [0, 0])
+        for r in rows:
+            if (r.get("age_h") or 0) < cp:
+                continue
+            k = keyfn(r)
+            g[k][0] += 1
+            g[k][1] += ((r.get("vol6h_at") or {}).get(str(cp)) or 0) >= RETRO_MIN_VOL
+        out = [{"group": k, "checked": n, "alive": a2, "alive_pct": pct(a2, n)} for k, (n, a2) in g.items() if n >= MIN_GROUP]
+        return sorted(out, key=lambda x: -(x["alive_pct"] or 0))
+
+    retro = {
+        "definition": f"active = >= ${int(RETRO_MIN_VOL):,} USD volume in the 6h before that age (hourly candles); "
+                      f"universe = pools that traded >= ${int(RETRO_MIN_VOL):,} in their first hour (so 1h = 100% by construction)",
+        "pools_sampled": len(retro_rows), "pools_traded": len(rtraded),
+        "created_between": [min((r["pool_created_at"] for r in retro_rows.values()), default=None),
+                            max((r["pool_created_at"] for r in retro_rows.values()), default=None)],
+        "curve": retro_curve,
+        "mint_authority_live_pct": pct(sum(1 for r in rtraded if (r.get("mint_account") or {}).get("mint_authority_live")), len(rtraded)),
+        # same liquidity-based definition as the live curve, measured at backfill time (~7-8 days old)
+        "alive_now_pct": pct(sum(1 for r in rtraded if alive(r.get("now"))), len(rtraded)),
+        "median_age_h": med([r.get("age_h") for r in rtraded]),
+        "by_dex_7d": retro_groups(rtraded, lambda r: r.get("dex") or "?"),
+        "by_launchpad_7d": retro_groups(rtraded, lambda r: r.get("launchpad") or "?"),
+    }
+
     summary = {
+        "retro": retro,
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "collecting_since": first, "last_run": last_run,
         "definitions": {"alive": f"liquidity >= ${int(MIN_LIQ):,} and >= {MIN_TX6} trades in the last 6h",

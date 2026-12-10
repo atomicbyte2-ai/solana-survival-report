@@ -30,8 +30,8 @@ svg text{fill:var(--muted);font-size:11px}.empty{color:var(--muted);font-style:i
 <header>
   <span class="badge">Updated hourly</span><span class="badge" id="since"></span>
   <h1>Solana Survival Report</h1>
-  <p>How long do new Solana tokens actually live? Every new pool we capture is re-checked at 1h, 6h, 24h, 72h and 7 days, with its mint account read straight from Solana.</p>
-  <div class="attr">On-chain data powered by <a href="https://www.geckoterminal.com/?utm_source=solana-survival-report&utm_medium=referral" target="_blank" rel="noopener"><b>GeckoTerminal</b></a> · <a href="https://www.coingecko.com/en/api?utm_source=solana-survival-report&utm_medium=referral" target="_blank" rel="noopener">CoinGecko API</a> · Solana mainnet RPC</div>
+  <p>How long do new Solana tokens actually live? Every new pool we capture is re-checked at 1h, 6h, 24h, 72h and 7 days, with its Solana mint-account flags (mint / freeze authority) and holder concentration.</p>
+  <div class="attr">On-chain data powered by <a href="https://www.geckoterminal.com/?utm_source=solana-survival-report&utm_medium=referral" target="_blank" rel="noopener"><img src="assets/geckoterminal-symbol.svg" alt="GeckoTerminal" width="18" height="18" style="vertical-align:middle"> <b>GeckoTerminal</b></a> (CoinGecko API)</div>
 </header>
 
 <section class="grid k4" id="kpis"></section>
@@ -41,6 +41,8 @@ svg text{fill:var(--muted);font-size:11px}.empty{color:var(--muted);font-style:i
   <div class="card"><h2>The headline</h2><p class="sub" id="headsub"></p><div class="big" id="headline">—</div><p id="headtext" class="sub"></p></div>
 </section>
 
+<section class="card"><h2>7-day view: retro cohort</h2><p class="sub" id="retrosub">Pools created about a week ago, reconstructed from hourly CoinGecko candles (volume-based, so it does not wait 7 days).</p><div id="retro"></div><div class="attr">On-chain data powered by <a href="https://www.geckoterminal.com/?utm_source=solana-survival-report&utm_medium=referral" target="_blank" rel="noopener"><img src="assets/geckoterminal-symbol.svg" alt="GeckoTerminal" width="18" height="18" style="vertical-align:middle"> <b>GeckoTerminal</b></a></div></section>
+
 <section class="card"><h2>Do the red flags matter?</h2><p class="sub" id="flagsub"></p><div id="flags"></div></section>
 
 <section class="grid k2">
@@ -49,10 +51,11 @@ svg text{fill:var(--muted);font-size:11px}.empty{color:var(--muted);font-style:i
 </section>
 
 <section class="card"><h2>Survivors watchlist</h2><p class="sub">Pools still alive at their latest check (24h or older). Not financial advice; survival is not safety. Flags read on-chain from the token's mint account.</p><div id="watch"></div>
-<div class="attr">On-chain data powered by <a href="https://www.geckoterminal.com/?utm_source=solana-survival-report&utm_medium=referral" target="_blank" rel="noopener"><b>GeckoTerminal</b></a></div></section>
+<div class="attr">On-chain data powered by <a href="https://www.geckoterminal.com/?utm_source=solana-survival-report&utm_medium=referral" target="_blank" rel="noopener"><img src="assets/geckoterminal-symbol.svg" alt="GeckoTerminal" width="18" height="18" style="vertical-align:middle"> <b>GeckoTerminal</b></a></div></section>
 
-<footer>Open source: <a href="https://github.com/atomicbyte2-ai/solana-survival-report">github.com/atomicbyte2-ai/solana-survival-report</a>. Every figure is computed from snapshots committed to the repo (data/). Sample = the newest Solana pools seen each hour, so it is a sample of launches, not a census. <span id="gen"></span></footer>
+<footer>Open source: <a id="repolink" href="#">GitHub</a>. Every figure is computed from snapshots committed to the repo (data/). Sample = the newest Solana pools seen each hour, so it is a sample of launches, not a census. <span id="gen"></span></footer>
 </div>
+<script src="config.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const fmt=n=>n==null?'—':n>=1e6?'$'+(n/1e6).toFixed(1)+'M':n>=1e3?'$'+(n/1e3).toFixed(1)+'k':'$'+Math.round(n);
@@ -71,11 +74,13 @@ function curve(pts){const W=520,H=230,P=34;const xs=pts.map((_,i)=>P+i*(W-2*P)/(
 fetch('data/summary.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
  const t=d.totals,cp=d.breakdown_checkpoint_h;
  $('since').textContent='Collecting since '+(d.collecting_since||'').slice(0,16).replace('T',' ')+' UTC';
- $('kpis').innerHTML=[[t.pools_seen.toLocaleString(),'new pools captured'],[t.pools_with_real_liquidity.toLocaleString(),'reached $1k+ liquidity'],[t.checks.toLocaleString(),'survival checks run'],[pc(d.survivor_top10_holder_median_pct),'median top-10 holder share (24h survivors, excl. pool)']].map(([v,l])=>`<div class="card kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+ $('kpis').innerHTML=[[t.pools_seen.toLocaleString(),'new pools captured'],[t.pools_with_real_liquidity.toLocaleString(),'reached $1k+ liquidity'],[t.checks.toLocaleString(),'survival checks run'],[pc(d.survivor_top10_holder_median_pct),'median top-10 holder share of 24h survivors']].map(([v,l])=>`<div class="card kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
  $('defn').textContent='Alive = '+d.definitions.alive+'. Share of pools with real liquidity still alive at each age.';
  $('curve').innerHTML=curve(d.survival_curve);
  const deep=[...d.survival_curve].reverse().find(c=>c.checked>=15);
- if(deep){$('headline').textContent=(100-deep.alive_pct).toFixed(0)+'%';$('headsub').textContent='Dead by '+hl(deep.h);$('headtext').textContent=`of ${deep.checked} new Solana pools that reached $1k+ liquidity were dead ${hl(deep.h)} later. ${deep.rugged_pct}% lost 90%+ of their liquidity.`}
+ const R7=d.retro&&d.retro.curve.find(c=>c.h===168);
+ if(R7&&R7.checked>=50&&(!deep||deep.h<168)){$('headline').textContent=(100-R7.alive_pct).toFixed(0)+'%';$('headsub').textContent='Inactive after 7 days (retro cohort)';$('headtext').textContent=`of ${R7.checked} Solana pools that traded $1k+ in their first hour had less than $1k of volume in the 6 hours before their 7-day mark. Only ${d.retro.alive_now_pct}% still had $1k+ liquidity and 10+ trades in the last 6h at ~${Math.round(d.retro.median_age_h/24)} days old.`}
+ else if(deep){$('headline').textContent=(100-deep.alive_pct).toFixed(0)+'%';$('headsub').textContent='Dead by '+hl(deep.h);$('headtext').textContent=`of ${deep.checked} new Solana pools that reached $1k+ liquidity were dead ${hl(deep.h)} later. ${deep.rugged_pct}% lost 90%+ of their liquidity.`}
  else{$('headsub').textContent='Cohorts are still ageing';$('headtext').textContent='First survival numbers appear after the 1h checks.'}
  $('flagsub').textContent=`Alive at ${hl(cp)}: pools with the flag vs without. "Share" = how common the flag is among all new tokens captured.`;
  $('flags').innerHTML=table(d.risk_flags,[{t:'Flag',f:r=>r.flag},{t:'Share',n:1,f:r=>pc(r.share_of_new_tokens_pct)},{t:'Alive with flag',n:1,f:r=>`${pc(r.with.alive_pct)} <span class="sub">n=${r.with.checked}</span>`},{t:'Alive without',n:1,f:r=>`${pc(r.without.alive_pct)} <span class="sub">n=${r.without.checked}</span>`}]);
@@ -83,6 +88,8 @@ fetch('data/summary.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
  const gcols=[{t:'Group',f:r=>r.group},{t:'Checked',n:1,f:r=>r.checked},{t:'Alive',n:1,f:r=>pc(r.alive_pct)},{t:'',f:r=>bar(r.alive_pct)}];
  $('bydex').innerHTML=table(d.by_dex,gcols);$('byliq').innerHTML=table(d.by_launch_liquidity,gcols);
  $('watch').innerHTML=table(d.survivors.slice(0,25),[{t:'Token',f:r=>`<a href="https://www.geckoterminal.com/solana/pools/${r.pool}?utm_source=solana-survival-report&utm_medium=referral" target="_blank" rel="noopener">${(r.symbol||'?').replace(/</g,'')}</a>`},{t:'Age',n:1,f:r=>hl(r.age_checkpoint_h)},{t:'DEX',f:r=>r.dex},{t:'Liquidity',n:1,f:r=>fmt(r.liquidity_usd)},{t:'Launch liq.',n:1,f:r=>fmt(r.launch_liquidity_usd)},{t:'24h vol',n:1,f:r=>fmt(r.vol_h24)},{t:'Mint auth.',f:r=>pill(r.mint_authority_live)},{t:'Freeze auth.',f:r=>pill(r.freeze_authority_live)},{t:'Top-10',n:1,f:r=>pc(r.top10_pct)}]);
+ if(window.REPO){const a=$('repolink');a.href='https://github.com/'+window.REPO;a.textContent='github.com/'+window.REPO}
+ const R=d.retro;if(R&&R.pools_traded>=15){$('retrosub').textContent=`${R.pools_traded} pools created ${(R.created_between[0]||'').slice(0,10)} to ${(R.created_between[1]||'').slice(0,10)} that traded $1k+ in their first hour. Active = ${R.definition.split(';')[0].replace('active = ','')}.`;$('retro').innerHTML=curve(R.curve)+(R.by_launchpad_7d&&R.by_launchpad_7d.length?'<h2 style="margin-top:14px">Still active at 7d, by launchpad</h2>'+table(R.by_launchpad_7d,gcols):'')}else{$('retro').innerHTML='<p class="empty">Retro cohort not loaded yet (needs the CoinGecko megafilter backfill).</p>'}
  $('gen').textContent='Generated '+d.generated_at+'.';
 });
 </script>
