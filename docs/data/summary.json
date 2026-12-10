@@ -83,14 +83,14 @@
    }
   ]
  },
- "generated_at": "2026-12-10T17:08:35Z",
+ "generated_at": "2026-12-10T17:31:51Z",
  "collecting_since": "2026-12-10T14:55:44Z",
  "last_run": {
-  "last_run_at": "2026-12-10T17:08:35Z",
+  "last_run_at": "2026-12-10T17:31:50Z",
   "source": "coingecko-pro",
-  "new_pools": 200,
+  "new_pools": 0,
   "checks": 0,
-  "seconds": 248.7
+  "seconds": 190.2
  },
  "definitions": {
   "alive": "liquidity >= $1,000 and >= 10 trades in the last 6h",
