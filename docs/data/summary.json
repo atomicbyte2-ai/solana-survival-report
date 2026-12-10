@@ -1,51 +1,89 @@
 {
  "retro": {
   "definition": "active = >= $1,000 USD volume in the 6h before that age (hourly candles); universe = pools that traded >= $1,000 in their first hour (so 1h = 100% by construction)",
-  "pools_sampled": 20,
-  "pools_traded": 12,
+  "pools_sampled": 969,
+  "pools_traded": 581,
   "created_between": [
-   "2026-12-03T13:05:44Z",
-   "2026-12-03T13:07:54Z"
+   "2026-12-02T14:02:22Z",
+   "2026-12-03T13:12:47Z"
   ],
   "curve": [
    {
     "h": 1,
-    "checked": 12,
-    "alive": 12,
+    "checked": 581,
+    "alive": 581,
     "alive_pct": 100.0
    },
    {
     "h": 6,
-    "checked": 12,
-    "alive": 1,
-    "alive_pct": 8.3
+    "checked": 581,
+    "alive": 108,
+    "alive_pct": 18.6
    },
    {
     "h": 24,
-    "checked": 12,
-    "alive": 1,
-    "alive_pct": 8.3
+    "checked": 581,
+    "alive": 31,
+    "alive_pct": 5.3
    },
    {
     "h": 72,
-    "checked": 12,
+    "checked": 581,
+    "alive": 9,
+    "alive_pct": 1.5
+   },
+   {
+    "h": 168,
+    "checked": 581,
+    "alive": 5,
+    "alive_pct": 0.9
+   }
+  ],
+  "mint_authority_live_pct": 0.0,
+  "alive_now_pct": 1.5,
+  "median_age_h": 182.03,
+  "by_dex_7d": [
+   {
+    "group": "pumpswap",
+    "checked": 83,
+    "alive": 2,
+    "alive_pct": 2.4
+   },
+   {
+    "group": "pump-fun",
+    "checked": 360,
     "alive": 0,
     "alive_pct": 0.0
    },
    {
-    "h": 168,
-    "checked": 12,
+    "group": "stonkfun",
+    "checked": 44,
+    "alive": 0,
+    "alive_pct": 0.0
+   },
+   {
+    "group": "meteora-damm-v2",
+    "checked": 71,
     "alive": 0,
     "alive_pct": 0.0
    }
   ],
-  "mint_authority_live_pct": 0.0,
-  "alive_now_pct": 0.0,
-  "median_age_h": 170.03,
-  "by_dex_7d": [],
-  "by_launchpad_7d": []
+  "by_launchpad_7d": [
+   {
+    "group": "other",
+    "checked": 265,
+    "alive": 3,
+    "alive_pct": 1.1
+   },
+   {
+    "group": "pump.fun",
+    "checked": 315,
+    "alive": 2,
+    "alive_pct": 0.6
+   }
+  ]
  },
- "generated_at": "2026-12-10T15:32:53Z",
+ "generated_at": "2026-12-10T15:41:36Z",
  "collecting_since": "2026-12-10T14:55:44Z",
  "last_run": {
   "last_run_at": "2026-12-10T15:32:53Z",

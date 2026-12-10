@@ -50,7 +50,7 @@ svg text{fill:var(--muted);font-size:11px}.empty{color:var(--muted);font-style:i
   <div class="card"><h2>Survival by launch liquidity</h2><p class="sub" id="liqsub"></p><div id="byliq"></div></div>
 </section>
 
-<section class="card"><h2>Survivors watchlist</h2><p class="sub">Pools still alive at their latest check (24h or older). Not financial advice; survival is not safety. Flags read on-chain from the token's mint account.</p><div id="watch"></div>
+<section class="card"><h2>Survivors watchlist</h2><p class="sub">Pools still alive at their latest check (24h or older). Not financial advice; survival is not safety. Authority flags are the token's Solana mint-account state.</p><div id="watch"></div>
 <div class="attr">On-chain data powered by <a href="https://www.geckoterminal.com/?utm_source=solana-survival-report&utm_medium=referral" target="_blank" rel="noopener"><img src="assets/geckoterminal-symbol.svg" alt="GeckoTerminal" width="18" height="18" style="vertical-align:middle"> <b>GeckoTerminal</b></a></div></section>
 
 <footer>Open source: <a id="repolink" href="#">GitHub</a>. Every figure is computed from snapshots committed to the repo (data/). Sample = the newest Solana pools seen each hour, so it is a sample of launches, not a census. <span id="gen"></span></footer>
@@ -89,7 +89,7 @@ fetch('data/summary.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
  $('bydex').innerHTML=table(d.by_dex,gcols);$('byliq').innerHTML=table(d.by_launch_liquidity,gcols);
  $('watch').innerHTML=table(d.survivors.slice(0,25),[{t:'Token',f:r=>`<a href="https://www.geckoterminal.com/solana/pools/${r.pool}?utm_source=solana-survival-report&utm_medium=referral" target="_blank" rel="noopener">${(r.symbol||'?').replace(/</g,'')}</a>`},{t:'Age',n:1,f:r=>hl(r.age_checkpoint_h)},{t:'DEX',f:r=>r.dex},{t:'Liquidity',n:1,f:r=>fmt(r.liquidity_usd)},{t:'Launch liq.',n:1,f:r=>fmt(r.launch_liquidity_usd)},{t:'24h vol',n:1,f:r=>fmt(r.vol_h24)},{t:'Mint auth.',f:r=>pill(r.mint_authority_live)},{t:'Freeze auth.',f:r=>pill(r.freeze_authority_live)},{t:'Top-10',n:1,f:r=>pc(r.top10_pct)}]);
  if(window.REPO){const a=$('repolink');a.href='https://github.com/'+window.REPO;a.textContent='github.com/'+window.REPO}
- const R=d.retro;if(R&&R.pools_traded>=15){$('retrosub').textContent=`${R.pools_traded} pools created ${(R.created_between[0]||'').slice(0,10)} to ${(R.created_between[1]||'').slice(0,10)} that traded $1k+ in their first hour. Active = ${R.definition.split(';')[0].replace('active = ','')}.`;$('retro').innerHTML=curve(R.curve)+(R.by_launchpad_7d&&R.by_launchpad_7d.length?'<h2 style="margin-top:14px">Still active at 7d, by launchpad</h2>'+table(R.by_launchpad_7d,gcols):'')}else{$('retro').innerHTML='<p class="empty">Retro cohort not loaded yet (needs the CoinGecko megafilter backfill).</p>'}
+ const R=d.retro;if(R&&R.pools_traded>=15){$('retrosub').textContent=`${R.pools_traded} pools created ${(R.created_between[0]||'').slice(0,10)} to ${(R.created_between[1]||'').slice(0,10)} that traded $1k+ in their first hour. Active = ${R.definition.split(';')[0].replace('active = ','')}.`;$('retro').innerHTML='<div style="max-width:640px">'+curve(R.curve)+'</div>'+(R.by_dex_7d&&R.by_dex_7d.length?'<h2 style="margin-top:14px">Still active at day 7, by DEX</h2>'+table(R.by_dex_7d,gcols):'')}else{$('retro').innerHTML='<p class="empty">Retro cohort not loaded yet (needs the CoinGecko megafilter backfill).</p>'}
  $('gen').textContent='Generated '+d.generated_at+'.';
 });
 </script>
