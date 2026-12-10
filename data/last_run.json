@@ -1,7 +1,7 @@
 {
- "last_run_at": "2026-12-10T15:29:31Z",
- "source": "geckoterminal-public",
- "new_pools": 58,
+ "last_run_at": "2026-12-10T15:32:53Z",
+ "source": "coingecko-pro",
+ "new_pools": 197,
  "checks": 0,
- "seconds": 127.6
+ "seconds": 48.9
 }
