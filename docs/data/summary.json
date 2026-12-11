@@ -83,14 +83,14 @@
    }
   ]
  },
- "generated_at": "2026-12-11T15:50:42Z",
+ "generated_at": "2026-12-11T17:46:14Z",
  "collecting_since": "2026-12-10T14:55:44Z",
  "last_run": {
-  "last_run_at": "2026-12-11T15:50:42Z",
+  "last_run_at": "2026-12-11T17:46:13Z",
   "source": "coingecko-pro",
-  "new_pools": 197,
-  "checks": 1119,
-  "seconds": 157.1
+  "new_pools": 195,
+  "checks": 1022,
+  "seconds": 128.7
  },
  "definitions": {
   "alive": "liquidity >= $1,000 and >= 10 trades in the last 6h",
@@ -98,32 +98,32 @@
   "traded": "pool reached >= $1,000 liquidity at launch or by the 1h check"
  },
  "totals": {
-  "pools_seen": 3500,
-  "tokens_seen": 3269,
-  "pools_with_real_liquidity": 2227,
-  "checks": 6768
+  "pools_seen": 3695,
+  "tokens_seen": 3458,
+  "pools_with_real_liquidity": 2345,
+  "checks": 7790
  },
  "survival_curve": [
   {
    "h": 1,
-   "checked": 2105,
-   "alive": 1043,
-   "alive_pct": 49.5,
-   "rugged_pct": 15.2
+   "checked": 2230,
+   "alive": 1126,
+   "alive_pct": 50.5,
+   "rugged_pct": 15.0
   },
   {
    "h": 6,
-   "checked": 1743,
-   "alive": 358,
-   "alive_pct": 20.5,
+   "checked": 1981,
+   "alive": 412,
+   "alive_pct": 20.8,
    "rugged_pct": 9.9
   },
   {
    "h": 24,
-   "checked": 462,
-   "alive": 0,
-   "alive_pct": 0.0,
-   "rugged_pct": 12.8
+   "checked": 769,
+   "alive": 3,
+   "alive_pct": 0.4,
+   "rugged_pct": 10.7
   },
   {
    "h": 72,
@@ -143,66 +143,72 @@
  "breakdown_checkpoint_h": 24,
  "by_dex": [
   {
-   "group": "meteora-dbc",
-   "checked": 20,
-   "alive": 0,
-   "alive_pct": 0.0
+   "group": "pump-fun",
+   "checked": 633,
+   "alive": 2,
+   "alive_pct": 0.3
   },
   {
-   "group": "pump-fun",
-   "checked": 363,
+   "group": "meteora-dbc",
+   "checked": 21,
    "alive": 0,
    "alive_pct": 0.0
   },
   {
    "group": "pumpswap",
-   "checked": 36,
+   "checked": 57,
+   "alive": 0,
+   "alive_pct": 0.0
+  },
+  {
+   "group": "raydium-launchlab",
+   "checked": 18,
    "alive": 0,
    "alive_pct": 0.0
   }
  ],
  "by_quote": [
   {
-   "group": "SOL",
-   "checked": 364,
-   "alive": 0,
-   "alive_pct": 0.0
+   "group": "WBTC",
+   "checked": 29,
+   "alive": 1,
+   "alive_pct": 3.4
   },
   {
-   "group": "WBTC",
-   "checked": 24,
-   "alive": 0,
-   "alive_pct": 0.0
+   "group": "SOL",
+   "checked": 616,
+   "alive": 2,
+   "alive_pct": 0.3
   },
   {
    "group": "STONK",
-   "checked": 16,
+   "checked": 17,
    "alive": 0,
    "alive_pct": 0.0
   },
   {
    "group": "PUMP",
-   "checked": 31,
+   "checked": 53,
    "alive": 0,
    "alive_pct": 0.0
   }
  ],
  "by_launch_liquidity": [
   {
-   "group": "< $5k",
-   "checked": 400,
-   "alive": 0,
-   "alive_pct": 0.0
+   "group": "$5k-$25k",
+   "checked": 65,
+   "alive": 1,
+   "alive_pct": 1.5
   },
   {
-   "group": "$5k-$25k",
-   "checked": 40,
-   "alive": 0,
-   "alive_pct": 0.0
+   "group": "< $5k",
+   "checked": 673,
+   "alive": 2,
+   "alive_pct": 0.3
   },
   {
    "group": "$25k-$100k",
-   "checked": 18,
+   "checked": 26,
    "alive": 0,
    "alive_pct": 0.0
   }
@@ -216,8 +222,8 @@
     "alive_pct": null
    },
    "without": {
-    "checked": 462,
-    "alive_pct": 0.0
+    "checked": 769,
+    "alive_pct": 0.4
    }
   },
   {
@@ -228,75 +234,127 @@
     "alive_pct": null
    },
    "without": {
-    "checked": 462,
-    "alive_pct": 0.0
+    "checked": 769,
+    "alive_pct": 0.4
    }
   },
   {
    "flag": "Token-2022 mint",
-   "share_of_new_tokens_pct": 3.0,
+   "share_of_new_tokens_pct": 2.8,
    "with": {
     "checked": 65,
     "alive_pct": 0.0
    },
    "without": {
-    "checked": 397,
-    "alive_pct": 0.0
+    "checked": 704,
+    "alive_pct": 0.4
    }
   },
   {
    "flag": "Dev holds > 10% at launch",
-   "share_of_new_tokens_pct": 3.4,
+   "share_of_new_tokens_pct": 3.3,
    "with": {
-    "checked": 10,
+    "checked": 17,
     "alive_pct": 0.0
    },
    "without": {
-    "checked": 452,
-    "alive_pct": 0.0
+    "checked": 752,
+    "alive_pct": 0.4
    }
   },
   {
    "flag": "No website / X / Telegram",
-   "share_of_new_tokens_pct": 53.0,
+   "share_of_new_tokens_pct": 53.2,
    "with": {
-    "checked": 175,
+    "checked": 310,
     "alive_pct": 0.0
    },
    "without": {
-    "checked": 287,
-    "alive_pct": 0.0
+    "checked": 459,
+    "alive_pct": 0.7
    }
   },
   {
    "flag": "Launch liquidity < $5k",
-   "share_of_new_tokens_pct": 91.8,
+   "share_of_new_tokens_pct": 91.9,
    "with": {
-    "checked": 400,
-    "alive_pct": 0.0
+    "checked": 673,
+    "alive_pct": 0.3
    },
    "without": {
-    "checked": 62,
-    "alive_pct": 0.0
+    "checked": 96,
+    "alive_pct": 1.0
    }
   }
  ],
  "survivor_top10_holder_median_pct": 100.0,
  "new_pools_per_day": {
   "2026-12-10": 1923,
-  "2026-12-11": 1577
+  "2026-12-11": 1772
  },
  "dex_mix": {
-  "pump-fun": 2777,
-  "pumpswap": 258,
-  "meteora-damm-v2": 186,
-  "meteora-dbc": 143,
-  "raydium-launchlab": 46,
+  "pump-fun": 2950,
+  "pumpswap": 266,
+  "meteora-damm-v2": 193,
+  "meteora-dbc": 147,
+  "raydium-launchlab": 47,
   "stonkfun": 21,
   "raydium": 15,
-  "orca": 12,
+  "orca": 13,
   "bags-fm": 12,
   "fluxbeam": 8
  },
- "survivors": []
+ "survivors": [
+  {
+   "symbol": "YHCTE",
+   "name": "YHCTE",
+   "pool": "Aj9gN2jbJ3TbUWoBAB8LbXGy4VjSG4Wqvq7ZQ8dUiZUR",
+   "mint": "DPMfWCdn5LSP16jE7LDUUKtLS13ghTLFzzqfUk2LETCH",
+   "dex": "meteora-damm-v2",
+   "age_checkpoint_h": 24,
+   "liquidity_usd": 8230,
+   "fdv_usd": 11918,
+   "vol_h24": 34722,
+   "tx_h24": 1041,
+   "launch_liquidity_usd": 8947,
+   "mint_authority_live": null,
+   "freeze_authority_live": null,
+   "top10_pct": 60.0648,
+   "dev_holding_pct": null
+  },
+  {
+   "symbol": "gary",
+   "name": "gary",
+   "pool": "HQ2sWAwrtuedauwxu8MZvxs6GDr7EHKgTRjwp6LEPaNr",
+   "mint": "516HtBogPdAHoVXpDtGaQdMF1Th5s7hA7x3H3cyC5fCw",
+   "dex": "pump-fun",
+   "age_checkpoint_h": 24,
+   "liquidity_usd": 1303,
+   "fdv_usd": 1643,
+   "vol_h24": 8965,
+   "tx_h24": 291,
+   "launch_liquidity_usd": 3227,
+   "mint_authority_live": false,
+   "freeze_authority_live": false,
+   "top10_pct": 99.9454,
+   "dev_holding_pct": 0.0
+  },
+  {
+   "symbol": "BYBY",
+   "name": "Bunjamin ByBy",
+   "pool": "4YteqMyq8Nn4FTma2SCxo684RmRzQs9Sf544r2X1PqfC",
+   "mint": "HB5aknViy6gqAP1A39GhvcE29D7xcwuimZ8piafX7LRL",
+   "dex": "pump-fun",
+   "age_checkpoint_h": 24,
+   "liquidity_usd": 1293,
+   "fdv_usd": 1629,
+   "vol_h24": 86,
+   "tx_h24": 12,
+   "launch_liquidity_usd": 1378,
+   "mint_authority_live": false,
+   "freeze_authority_live": false,
+   "top10_pct": 100.0,
+   "dev_holding_pct": 0.0
+  }
+ ]
 }
