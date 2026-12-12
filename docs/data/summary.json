@@ -83,14 +83,14 @@
    }
   ]
  },
- "generated_at": "2026-12-12T18:13:16Z",
+ "generated_at": "2026-12-12T19:26:21Z",
  "collecting_since": "2026-12-10T14:55:44Z",
  "last_run": {
-  "last_run_at": "2026-12-12T18:13:16Z",
+  "last_run_at": "2026-12-12T19:26:21Z",
   "source": "coingecko-pro",
-  "new_pools": 196,
-  "checks": 591,
-  "seconds": 85.9
+  "new_pools": 200,
+  "checks": 242,
+  "seconds": 52.7
  },
  "definitions": {
   "alive": "liquidity >= $1,000 and >= 10 trades in the last 6h",
@@ -98,25 +98,25 @@
   "traded": "pool reached >= $1,000 liquidity at launch or by the 1h check"
  },
  "totals": {
-  "pools_seen": 6269,
-  "tokens_seen": 5881,
-  "pools_with_real_liquidity": 3963,
-  "checks": 15254
+  "pools_seen": 6469,
+  "tokens_seen": 6059,
+  "pools_with_real_liquidity": 4080,
+  "checks": 15496
  },
  "survival_curve": [
   {
    "h": 1,
-   "checked": 3848,
-   "alive": 2032,
-   "alive_pct": 52.8,
-   "rugged_pct": 12.9
+   "checked": 3969,
+   "alive": 2108,
+   "alive_pct": 53.1,
+   "rugged_pct": 12.7
   },
   {
    "h": 6,
-   "checked": 3448,
-   "alive": 536,
-   "alive_pct": 15.5,
-   "rugged_pct": 10.1
+   "checked": 3474,
+   "alive": 547,
+   "alive_pct": 15.7,
+   "rugged_pct": 10.2
   },
   {
    "h": 24,
@@ -276,7 +276,7 @@
   },
   {
    "flag": "Token-2022 mint",
-   "share_of_new_tokens_pct": 1.7,
+   "share_of_new_tokens_pct": 1.6,
    "with": {
     "checked": 65,
     "alive_pct": 0.0
@@ -288,7 +288,7 @@
   },
   {
    "flag": "Dev holds > 10% at launch",
-   "share_of_new_tokens_pct": 3.1,
+   "share_of_new_tokens_pct": 3.2,
    "with": {
     "checked": 76,
     "alive_pct": 0.0
@@ -300,7 +300,7 @@
   },
   {
    "flag": "No website / X / Telegram",
-   "share_of_new_tokens_pct": 53.8,
+   "share_of_new_tokens_pct": 53.7,
    "with": {
     "checked": 1013,
     "alive_pct": 0.4
@@ -312,7 +312,7 @@
   },
   {
    "flag": "Launch liquidity < $5k",
-   "share_of_new_tokens_pct": 91.8,
+   "share_of_new_tokens_pct": 91.9,
    "with": {
     "checked": 2046,
     "alive_pct": 0.4
@@ -327,19 +327,19 @@
  "new_pools_per_day": {
   "2026-12-10": 1923,
   "2026-12-11": 2369,
-  "2026-12-12": 1977
+  "2026-12-12": 2177
  },
  "dex_mix": {
-  "pump-fun": 5055,
-  "pumpswap": 450,
-  "meteora-damm-v2": 315,
-  "meteora-dbc": 233,
-  "raydium-launchlab": 80,
+  "pump-fun": 5210,
+  "pumpswap": 465,
+  "meteora-damm-v2": 327,
+  "meteora-dbc": 246,
+  "raydium-launchlab": 82,
   "stonkfun": 30,
-  "raydium": 26,
+  "raydium": 27,
   "orca": 19,
-  "bags-fm": 16,
-  "meteora-dlmm-pro": 11
+  "bags-fm": 17,
+  "meteora-dlmm-pro": 12
  },
  "survivors": [
   {
