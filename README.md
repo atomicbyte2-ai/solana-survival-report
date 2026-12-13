@@ -6,7 +6,28 @@ Live dashboard: **https://atomicbyte2-ai.github.io/solana-survival-report/**
 
 > Built for the Long Tail hackathon (Analytics, Data & Media track). Built from 10 Dec 2026.
 
-<!-- SCREENSHOTS -->
+## Screenshots
+
+![Dashboard overview and survival curve](docs/screenshots/01-overview-survival-curve.png)
+*Overview: 8,056 new pools captured, survival curve and 7-day headline. On-chain data powered by GeckoTerminal (CoinGecko API).*
+
+![7-day retro cohort](docs/screenshots/02-seven-day-retro-cohort.png)
+*7-day retro cohort (581 pools): 18.6% active at 6h, 5.3% at 24h, 1.5% at 72h, 0.9% at 7 days. On-chain data powered by GeckoTerminal (CoinGecko API).*
+
+![Red flags and survival by DEX](docs/screenshots/03-red-flags-and-dex.png)
+*Red flags and survival by DEX / launch liquidity at 24h. On-chain data powered by GeckoTerminal (CoinGecko API).*
+
+![Survivors watchlist](docs/screenshots/04-survivors-watchlist.png)
+*Survivors watchlist: pools still alive at 24h+, with mint/freeze authority and top-10 holder share. On-chain data powered by GeckoTerminal (CoinGecko API).*
+
+## Latest findings (snapshot 2026-12-13 10:40 UTC, updates hourly)
+
+- **8,056** new Solana pools captured since 2026-12-10 14:55 UTC; **5,120** reached $1k+ liquidity; **20,406** survival checks run.
+- Live cohort survival (alive = $1k+ liquidity and 10+ trades in last 6h): **54.1% at 1h** (n=4,987), **15.9% at 6h** (n=4,610), **1.0% at 24h** (n=3,316). Rug rate (liquidity down 90%+ from launch/peak): 12.0% / 10.0% / 10.3% at 1h / 6h / 24h. The live 72h checkpoint fills in as the first cohorts age past 3 days.
+- Retro cohort (581 pools created 2026-12-02 to 2026-12-03 that traded $1k+ in their first hour, rebuilt via CoinGecko megafilter + hourly OHLCV): **18.6% active at 6h, 5.3% at 24h, 1.5% at 72h, 0.9% at 7 days** — i.e. 99% inactive by day 7.
+- At 24h, pools with no website/X/Telegram survived at **0.3%** (n=1,473) vs **1.6%** with socials (n=1,843); launch liquidity under $5k survived at **0.8%** (n=2,891) vs **2.6%** at $5k+ (n=425) and **17.4%** at $100k+ (n=23). PumpSwap pools survived best among large venues at 24h (**2.8%**, n=246) vs pump.fun **0.8%** (n=2,834).
+- No captured token still had a live mint or freeze authority in the 24h cohort (0.0% share), so those flags do not separate survivors in this sample; Token-2022 mints were 1.3% of new tokens and none of the 65 checked was alive at 24h.
+
 
 ## What it answers
 
