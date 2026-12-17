@@ -83,14 +83,14 @@
    }
   ]
  },
- "generated_at": "2026-12-17T05:52:03Z",
+ "generated_at": "2026-12-17T13:03:18Z",
  "collecting_since": "2026-12-10T14:55:44Z",
  "last_run": {
-  "last_run_at": "2026-12-17T05:52:02Z",
+  "last_run_at": "2026-12-17T13:03:17Z",
   "source": "coingecko-pro",
-  "new_pools": 198,
-  "checks": 793,
-  "seconds": 58.3
+  "new_pools": 194,
+  "checks": 596,
+  "seconds": 87.9
  },
  "definitions": {
   "alive": "liquidity >= $1,000 and >= 10 trades in the last 6h",
@@ -98,32 +98,32 @@
   "traded": "pool reached >= $1,000 liquidity at launch or by the 1h check"
  },
  "totals": {
-  "pools_seen": 11035,
-  "tokens_seen": 10392,
-  "pools_with_real_liquidity": 7063,
-  "checks": 41566
+  "pools_seen": 11229,
+  "tokens_seen": 10578,
+  "pools_with_real_liquidity": 7192,
+  "checks": 42162
  },
  "survival_curve": [
   {
    "h": 1,
-   "checked": 6943,
-   "alive": 3426,
-   "alive_pct": 49.3,
+   "checked": 7064,
+   "alive": 3430,
+   "alive_pct": 48.6,
    "rugged_pct": 11.4
   },
   {
    "h": 6,
-   "checked": 6818,
-   "alive": 823,
-   "alive_pct": 12.1,
+   "checked": 6943,
+   "alive": 824,
+   "alive_pct": 11.9,
    "rugged_pct": 10.2
   },
   {
    "h": 24,
-   "checked": 6571,
-   "alive": 57,
+   "checked": 6695,
+   "alive": 58,
    "alive_pct": 0.9,
-   "rugged_pct": 10.2
+   "rugged_pct": 10.4
   },
   {
    "h": 72,
@@ -318,7 +318,7 @@
   },
   {
    "flag": "Token-2022 mint",
-   "share_of_new_tokens_pct": 1.0,
+   "share_of_new_tokens_pct": 0.9,
    "with": {
     "checked": 65,
     "alive_pct": 0.0
@@ -330,7 +330,7 @@
   },
   {
    "flag": "Dev holds > 10% at launch",
-   "share_of_new_tokens_pct": 3.4,
+   "share_of_new_tokens_pct": 3.5,
    "with": {
     "checked": 229,
     "alive_pct": 0.9
@@ -374,17 +374,17 @@
   "2026-12-14": 598,
   "2026-12-15": 194,
   "2026-12-16": 422,
-  "2026-12-17": 371
+  "2026-12-17": 565
  },
  "dex_mix": {
-  "pump-fun": 8997,
-  "pumpswap": 778,
-  "meteora-damm-v2": 530,
-  "meteora-dbc": 384,
-  "raydium-launchlab": 133,
-  "stonkfun": 51,
+  "pump-fun": 9154,
+  "pumpswap": 792,
+  "meteora-damm-v2": 542,
+  "meteora-dbc": 392,
+  "raydium-launchlab": 134,
+  "stonkfun": 52,
+  "bags-fm": 34,
   "raydium": 33,
-  "bags-fm": 33,
   "orca": 30,
   "raydium-clmm": 15
  },
@@ -745,6 +745,23 @@
    "freeze_authority_live": false,
    "top10_pct": 84.8447,
    "dev_holding_pct": 1.72
+  },
+  {
+   "symbol": "\u5bab\u767e\u4e07",
+   "name": "Justice for Byone",
+   "pool": "CziLGAzJ33U2BzV5xCuvjqxvKBTRM9wdshQ1Ht16UT5x",
+   "mint": "CsHiAzxYEmrYLVuTmbpwm1i6271RRmbfxJEcEjXSpump",
+   "dex": "pump-fun",
+   "age_checkpoint_h": 24,
+   "liquidity_usd": 2411,
+   "fdv_usd": 3569,
+   "vol_h24": 20449,
+   "tx_h24": 646,
+   "launch_liquidity_usd": 1722,
+   "mint_authority_live": false,
+   "freeze_authority_live": false,
+   "top10_pct": 89.1856,
+   "dev_holding_pct": 0.0
   }
  ]
 }
