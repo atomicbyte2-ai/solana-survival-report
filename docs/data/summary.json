@@ -83,14 +83,14 @@
    }
   ]
  },
- "generated_at": "2026-12-22T19:21:31Z",
+ "generated_at": "2026-12-23T00:30:53Z",
  "collecting_since": "2026-12-10T14:55:44Z",
  "last_run": {
-  "last_run_at": "2026-12-22T19:21:30Z",
+  "last_run_at": "2026-12-23T00:30:51Z",
   "source": "coingecko-pro",
-  "new_pools": 200,
-  "checks": 1189,
-  "seconds": 117.7
+  "new_pools": 197,
+  "checks": 995,
+  "seconds": 88.6
  },
  "definitions": {
   "alive": "liquidity >= $1,000 and >= 10 trades in the last 6h",
@@ -98,36 +98,36 @@
   "traded": "pool reached >= $1,000 liquidity at launch or by the 1h check"
  },
  "totals": {
-  "pools_seen": 15783,
-  "tokens_seen": 14904,
-  "pools_with_real_liquidity": 10014,
-  "checks": 69395
+  "pools_seen": 15980,
+  "tokens_seen": 15094,
+  "pools_with_real_liquidity": 10144,
+  "checks": 70390
  },
  "survival_curve": [
   {
    "h": 1,
-   "checked": 9891,
-   "alive": 4635,
-   "alive_pct": 46.9,
+   "checked": 10022,
+   "alive": 4712,
+   "alive_pct": 47.0,
    "rugged_pct": 11.9
   },
   {
    "h": 6,
-   "checked": 9768,
-   "alive": 938,
-   "alive_pct": 9.6,
-   "rugged_pct": 11.1
+   "checked": 9891,
+   "alive": 941,
+   "alive_pct": 9.5,
+   "rugged_pct": 11.2
   },
   {
    "h": 24,
-   "checked": 9517,
+   "checked": 9644,
    "alive": 84,
    "alive_pct": 0.9,
-   "rugged_pct": 11.3
+   "rugged_pct": 11.2
   },
   {
    "h": 72,
-   "checked": 8403,
+   "checked": 8668,
    "alive": 27,
    "alive_pct": 0.3,
    "rugged_pct": 10.9
@@ -348,7 +348,7 @@
   },
   {
    "flag": "No website / X / Telegram",
-   "share_of_new_tokens_pct": 54.6,
+   "share_of_new_tokens_pct": 54.7,
    "with": {
     "checked": 2809,
     "alive_pct": 0.0
@@ -360,7 +360,7 @@
   },
   {
    "flag": "Launch liquidity < $5k",
-   "share_of_new_tokens_pct": 91.7,
+   "share_of_new_tokens_pct": 91.6,
    "with": {
     "checked": 5756,
     "alive_pct": 0.1
@@ -385,16 +385,17 @@
   "2026-12-19": 1186,
   "2026-12-20": 988,
   "2026-12-21": 598,
-  "2026-12-22": 599
+  "2026-12-22": 599,
+  "2026-12-23": 197
  },
  "dex_mix": {
-  "pump-fun": 12833,
-  "pumpswap": 1101,
-  "meteora-damm-v2": 775,
-  "meteora-dbc": 591,
-  "raydium-launchlab": 182,
-  "stonkfun": 63,
-  "bags-fm": 54,
+  "pump-fun": 12979,
+  "pumpswap": 1113,
+  "meteora-damm-v2": 780,
+  "meteora-dbc": 601,
+  "raydium-launchlab": 199,
+  "stonkfun": 68,
+  "bags-fm": 55,
   "raydium": 42,
   "orca": 36,
   "meteora-dlmm-pro": 23
@@ -773,23 +774,6 @@
    "freeze_authority_live": false,
    "top10_pct": 100.0,
    "dev_holding_pct": 0.0
-  },
-  {
-   "symbol": "NCAA",
-   "name": "NCAA Legends",
-   "pool": "5JobAQY7BC4XhSXhTansbLAVE1iX1S9ruJcqyGqeNznM",
-   "mint": "KLvZk8WuqQi9VsSBtzH6Aij8r4X4r493QfRrnVepump",
-   "dex": "pump-fun",
-   "age_checkpoint_h": 24,
-   "liquidity_usd": 1335,
-   "fdv_usd": 1680,
-   "vol_h24": 22,
-   "tx_h24": 14,
-   "launch_liquidity_usd": 1382,
-   "mint_authority_live": false,
-   "freeze_authority_live": false,
-   "top10_pct": 100.0,
-   "dev_holding_pct": 0.04
   }
  ]
 }
