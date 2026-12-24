@@ -83,14 +83,14 @@
    }
   ]
  },
- "generated_at": "2026-12-24T01:30:49Z",
+ "generated_at": "2026-12-24T08:52:47Z",
  "collecting_since": "2026-12-10T14:55:44Z",
  "last_run": {
-  "last_run_at": "2026-12-24T01:30:48Z",
+  "last_run_at": "2026-12-24T08:52:45Z",
   "source": "coingecko-pro",
   "new_pools": 200,
-  "checks": 989,
-  "seconds": 111.9
+  "checks": 993,
+  "seconds": 107.1
  },
  "definitions": {
   "alive": "liquidity >= $1,000 and >= 10 trades in the last 6h",
@@ -98,45 +98,45 @@
   "traded": "pool reached >= $1,000 liquidity at launch or by the 1h check"
  },
  "totals": {
-  "pools_seen": 16775,
-  "tokens_seen": 15855,
-  "pools_with_real_liquidity": 10644,
-  "checks": 74358
+  "pools_seen": 16975,
+  "tokens_seen": 16041,
+  "pools_with_real_liquidity": 10757,
+  "checks": 75351
  },
  "survival_curve": [
   {
    "h": 1,
-   "checked": 10538,
-   "alive": 4882,
-   "alive_pct": 46.3,
+   "checked": 10645,
+   "alive": 4883,
+   "alive_pct": 45.9,
    "rugged_pct": 12.1
   },
   {
    "h": 6,
-   "checked": 10404,
+   "checked": 10538,
    "alive": 948,
-   "alive_pct": 9.1,
+   "alive_pct": 9.0,
    "rugged_pct": 11.4
   },
   {
    "h": 24,
-   "checked": 10144,
+   "checked": 10260,
    "alive": 88,
    "alive_pct": 0.9,
-   "rugged_pct": 11.4
+   "rugged_pct": 11.5
   },
   {
    "h": 72,
-   "checked": 9275,
+   "checked": 9394,
    "alive": 32,
    "alive_pct": 0.3,
-   "rugged_pct": 11.2
+   "rugged_pct": 11.3
   },
   {
    "h": 168,
-   "checked": 6943,
-   "alive": 10,
-   "alive_pct": 0.1,
+   "checked": 7064,
+   "alive": 11,
+   "alive_pct": 0.2,
    "rugged_pct": 10.7
   }
  ],
@@ -144,25 +144,25 @@
  "by_dex": [
   {
    "group": "meteora-damm-v2",
-   "checked": 139,
+   "checked": 144,
    "alive": 1,
    "alive_pct": 0.7
   },
   {
    "group": "pumpswap",
-   "checked": 502,
-   "alive": 2,
-   "alive_pct": 0.4
+   "checked": 511,
+   "alive": 3,
+   "alive_pct": 0.6
   },
   {
    "group": "pump-fun",
-   "checked": 5959,
+   "checked": 6062,
    "alive": 6,
    "alive_pct": 0.1
   },
   {
    "group": "meteora-dbc",
-   "checked": 87,
+   "checked": 89,
    "alive": 0,
    "alive_pct": 0.0
   },
@@ -180,7 +180,7 @@
   },
   {
    "group": "bags-fm",
-   "checked": 27,
+   "checked": 28,
    "alive": 0,
    "alive_pct": 0.0
   },
@@ -194,19 +194,19 @@
  "by_quote": [
   {
    "group": "WBTC",
-   "checked": 213,
-   "alive": 1,
-   "alive_pct": 0.5
+   "checked": 214,
+   "alive": 2,
+   "alive_pct": 0.9
   },
   {
    "group": "SOL",
-   "checked": 6064,
+   "checked": 6172,
    "alive": 8,
    "alive_pct": 0.1
   },
   {
    "group": "USDC",
-   "checked": 76,
+   "checked": 77,
    "alive": 0,
    "alive_pct": 0.0
   },
@@ -218,7 +218,7 @@
   },
   {
    "group": "NVDAx",
-   "checked": 26,
+   "checked": 27,
    "alive": 0,
    "alive_pct": 0.0
   },
@@ -242,7 +242,7 @@
   },
   {
    "group": "OPENAI",
-   "checked": 22,
+   "checked": 23,
    "alive": 0,
    "alive_pct": 0.0
   },
@@ -274,25 +274,25 @@
  "by_launch_liquidity": [
   {
    "group": "$5k-$25k",
-   "checked": 633,
+   "checked": 650,
    "alive": 4,
    "alive_pct": 0.6
   },
   {
+   "group": "$25k-$100k",
+   "checked": 197,
+   "alive": 1,
+   "alive_pct": 0.5
+  },
+  {
    "group": "< $5k",
-   "checked": 6077,
+   "checked": 6177,
    "alive": 6,
    "alive_pct": 0.1
   },
   {
-   "group": "$25k-$100k",
-   "checked": 194,
-   "alive": 0,
-   "alive_pct": 0.0
-  },
-  {
    "group": ">= $100k",
-   "checked": 39,
+   "checked": 40,
    "alive": 0,
    "alive_pct": 0.0
   }
@@ -306,7 +306,7 @@
     "alive_pct": 100.0
    },
    "without": {
-    "checked": 6942,
+    "checked": 7063,
     "alive_pct": 0.1
    }
   },
@@ -318,8 +318,8 @@
     "alive_pct": null
    },
    "without": {
-    "checked": 6943,
-    "alive_pct": 0.1
+    "checked": 7064,
+    "alive_pct": 0.2
    }
   },
   {
@@ -330,31 +330,31 @@
     "alive_pct": 0.0
    },
    "without": {
-    "checked": 6878,
-    "alive_pct": 0.1
+    "checked": 6999,
+    "alive_pct": 0.2
    }
   },
   {
    "flag": "Dev holds > 10% at launch",
    "share_of_new_tokens_pct": 3.5,
    "with": {
-    "checked": 258,
+    "checked": 262,
     "alive_pct": 0.0
    },
    "without": {
-    "checked": 6685,
-    "alive_pct": 0.1
+    "checked": 6802,
+    "alive_pct": 0.2
    }
   },
   {
    "flag": "No website / X / Telegram",
-   "share_of_new_tokens_pct": 55.4,
+   "share_of_new_tokens_pct": 55.5,
    "with": {
-    "checked": 2964,
+    "checked": 3032,
     "alive_pct": 0.0
    },
    "without": {
-    "checked": 3979,
+    "checked": 4032,
     "alive_pct": 0.2
    }
   },
@@ -362,12 +362,12 @@
    "flag": "Launch liquidity < $5k",
    "share_of_new_tokens_pct": 91.6,
    "with": {
-    "checked": 6077,
+    "checked": 6177,
     "alive_pct": 0.1
    },
    "without": {
-    "checked": 866,
-    "alive_pct": 0.5
+    "checked": 887,
+    "alive_pct": 0.6
    }
   }
  ],
@@ -387,15 +387,15 @@
   "2026-12-21": 598,
   "2026-12-22": 599,
   "2026-12-23": 792,
-  "2026-12-24": 200
+  "2026-12-24": 400
  },
  "dex_mix": {
-  "pump-fun": 13634,
-  "pumpswap": 1164,
-  "meteora-damm-v2": 814,
-  "meteora-dbc": 629,
+  "pump-fun": 13794,
+  "pumpswap": 1187,
+  "meteora-damm-v2": 823,
+  "meteora-dbc": 635,
   "raydium-launchlab": 217,
-  "stonkfun": 68,
+  "stonkfun": 69,
   "bags-fm": 60,
   "raydium": 44,
   "orca": 36,
@@ -418,6 +418,23 @@
    "freeze_authority_live": null,
    "top10_pct": 26.2769,
    "dev_holding_pct": null
+  },
+  {
+   "symbol": "TOYS",
+   "name": "Souvenir Toy Drive",
+   "pool": "GXVxuppbLpxn9L1qAXr4QXoQPeCUmuLaAoCAkeD8n5mt",
+   "mint": "Gw4Np728nu3buz8PUyDXVGawCiC6A5XoZvKQDsKzYb1M",
+   "dex": "pumpswap",
+   "age_checkpoint_h": 168,
+   "liquidity_usd": 18230,
+   "fdv_usd": 43422,
+   "vol_h24": 1874,
+   "tx_h24": 42,
+   "launch_liquidity_usd": 40076,
+   "mint_authority_live": null,
+   "freeze_authority_live": null,
+   "top10_pct": 88.005,
+   "dev_holding_pct": 0.0
   },
   {
    "symbol": "FRONTIER",
@@ -603,23 +620,6 @@
    "launch_liquidity_usd": 17212,
    "mint_authority_live": false,
    "freeze_authority_live": false,
-   "top10_pct": null,
-   "dev_holding_pct": 0.0
-  },
-  {
-   "symbol": "TOYS",
-   "name": "Souvenir Toy Drive",
-   "pool": "GXVxuppbLpxn9L1qAXr4QXoQPeCUmuLaAoCAkeD8n5mt",
-   "mint": "Gw4Np728nu3buz8PUyDXVGawCiC6A5XoZvKQDsKzYb1M",
-   "dex": "pumpswap",
-   "age_checkpoint_h": 72,
-   "liquidity_usd": 22572,
-   "fdv_usd": 66792,
-   "vol_h24": 21046,
-   "tx_h24": 621,
-   "launch_liquidity_usd": 40076,
-   "mint_authority_live": null,
-   "freeze_authority_live": null,
    "top10_pct": null,
    "dev_holding_pct": 0.0
   },
