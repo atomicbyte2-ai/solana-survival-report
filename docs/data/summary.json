@@ -83,14 +83,14 @@
    }
   ]
  },
- "generated_at": "2026-12-31T02:43:20Z",
+ "generated_at": "2026-12-31T10:54:50Z",
  "collecting_since": "2026-12-10T14:55:44Z",
  "last_run": {
-  "last_run_at": "2026-12-31T02:43:18Z",
+  "last_run_at": "2026-12-31T10:54:48Z",
   "source": "coingecko-pro",
   "new_pools": 197,
-  "checks": 995,
-  "seconds": 110.6
+  "checks": 992,
+  "seconds": 108.5
  },
  "definitions": {
   "alive": "liquidity >= $1,000 and >= 10 trades in the last 6h",
@@ -98,71 +98,71 @@
   "traded": "pool reached >= $1,000 liquidity at launch or by the 1h check"
  },
  "totals": {
-  "pools_seen": 21736,
-  "tokens_seen": 20604,
-  "pools_with_real_liquidity": 13753,
-  "checks": 100355
+  "pools_seen": 21933,
+  "tokens_seen": 20795,
+  "pools_with_real_liquidity": 13869,
+  "checks": 101347
  },
  "survival_curve": [
   {
    "h": 1,
-   "checked": 13631,
-   "alive": 5667,
-   "alive_pct": 41.6,
+   "checked": 13758,
+   "alive": 5669,
+   "alive_pct": 41.2,
    "rugged_pct": 12.2
   },
   {
    "h": 6,
-   "checked": 13502,
-   "alive": 990,
+   "checked": 13631,
+   "alive": 992,
    "alive_pct": 7.3,
    "rugged_pct": 11.7
   },
   {
    "h": 24,
-   "checked": 13262,
+   "checked": 13385,
    "alive": 103,
    "alive_pct": 0.8,
    "rugged_pct": 11.9
   },
   {
    "h": 72,
-   "checked": 12468,
-   "alive": 39,
+   "checked": 12625,
+   "alive": 40,
    "alive_pct": 0.3,
-   "rugged_pct": 11.9
+   "rugged_pct": 11.8
   },
   {
    "h": 168,
-   "checked": 10645,
+   "checked": 10759,
    "alive": 14,
    "alive_pct": 0.1,
-   "rugged_pct": 11.8
+   "rugged_pct": 11.9
   }
  ],
  "breakdown_checkpoint_h": 168,
  "by_dex": [
   {
    "group": "pumpswap",
-   "checked": 780,
+   "checked": 795,
    "alive": 5,
    "alive_pct": 0.6
   },
   {
    "group": "meteora-damm-v2",
-   "checked": 243,
+   "checked": 247,
    "alive": 1,
    "alive_pct": 0.4
   },
   {
    "group": "pump-fun",
-   "checked": 9018,
+   "checked": 9108,
    "alive": 7,
    "alive_pct": 0.1
   },
   {
    "group": "meteora-dbc",
-   "checked": 204,
+   "checked": 207,
    "alive": 0,
    "alive_pct": 0.0
   },
@@ -186,7 +186,7 @@
   },
   {
    "group": "stonkfun",
-   "checked": 65,
+   "checked": 66,
    "alive": 0,
    "alive_pct": 0.0
   },
@@ -200,19 +200,19 @@
  "by_quote": [
   {
    "group": "WBTC",
-   "checked": 242,
+   "checked": 243,
    "alive": 2,
    "alive_pct": 0.8
   },
   {
    "group": "SOL",
-   "checked": 9495,
+   "checked": 9598,
    "alive": 11,
    "alive_pct": 0.1
   },
   {
    "group": "USDC",
-   "checked": 104,
+   "checked": 108,
    "alive": 0,
    "alive_pct": 0.0
   },
@@ -242,7 +242,7 @@
   },
   {
    "group": "STONK",
-   "checked": 20,
+   "checked": 21,
    "alive": 0,
    "alive_pct": 0.0
   },
@@ -260,7 +260,7 @@
   },
   {
    "group": "SPCX",
-   "checked": 63,
+   "checked": 64,
    "alive": 0,
    "alive_pct": 0.0
   },
@@ -292,19 +292,19 @@
  "by_launch_liquidity": [
   {
    "group": "$5k-$25k",
-   "checked": 1046,
+   "checked": 1062,
    "alive": 6,
    "alive_pct": 0.6
   },
   {
    "group": "$25k-$100k",
-   "checked": 303,
+   "checked": 315,
    "alive": 1,
    "alive_pct": 0.3
   },
   {
    "group": "< $5k",
-   "checked": 9240,
+   "checked": 9326,
    "alive": 7,
    "alive_pct": 0.1
   },
@@ -324,7 +324,7 @@
     "alive_pct": 100.0
    },
    "without": {
-    "checked": 10644,
+    "checked": 10758,
     "alive_pct": 0.1
    }
   },
@@ -336,7 +336,7 @@
     "alive_pct": null
    },
    "without": {
-    "checked": 10645,
+    "checked": 10759,
     "alive_pct": 0.1
    }
   },
@@ -348,31 +348,31 @@
     "alive_pct": 0.0
    },
    "without": {
-    "checked": 10580,
+    "checked": 10694,
     "alive_pct": 0.1
    }
   },
   {
    "flag": "Dev holds > 10% at launch",
-   "share_of_new_tokens_pct": 3.3,
+   "share_of_new_tokens_pct": 3.2,
    "with": {
-    "checked": 438,
+    "checked": 442,
     "alive_pct": 0.0
    },
    "without": {
-    "checked": 10207,
+    "checked": 10317,
     "alive_pct": 0.1
    }
   },
   {
    "flag": "No website / X / Telegram",
-   "share_of_new_tokens_pct": 57.6,
+   "share_of_new_tokens_pct": 57.8,
    "with": {
-    "checked": 4674,
+    "checked": 4735,
     "alive_pct": 0.0
    },
    "without": {
-    "checked": 5971,
+    "checked": 6024,
     "alive_pct": 0.2
    }
   },
@@ -380,11 +380,11 @@
    "flag": "Launch liquidity < $5k",
    "share_of_new_tokens_pct": 91.4,
    "with": {
-    "checked": 9240,
+    "checked": 9326,
     "alive_pct": 0.1
    },
    "without": {
-    "checked": 1405,
+    "checked": 1433,
     "alive_pct": 0.5
    }
   }
@@ -412,19 +412,19 @@
   "2026-12-28": 398,
   "2026-12-29": 795,
   "2026-12-30": 593,
-  "2026-12-31": 197
+  "2026-12-31": 394
  },
  "dex_mix": {
-  "pump-fun": 17704,
-  "pumpswap": 1505,
-  "meteora-damm-v2": 1008,
-  "meteora-dbc": 783,
+  "pump-fun": 17879,
+  "pumpswap": 1513,
+  "meteora-damm-v2": 1014,
+  "meteora-dbc": 789,
   "raydium-launchlab": 303,
-  "stonkfun": 94,
+  "stonkfun": 95,
   "bags-fm": 69,
   "raydium": 54,
   "fluxbeam": 51,
-  "orca": 46
+  "orca": 47
  },
  "survivors": [
   {
@@ -717,6 +717,23 @@
    "dev_holding_pct": 0.18
   },
   {
+   "symbol": "SI",
+   "name": "Souper Inu",
+   "pool": "3zmncEPUoGchY8FRnqd4VgPTB7AJhvQJuWNEsUzrKLkQ",
+   "mint": "4CnWwRXGMKP2oEe8umnjAS5SUGY3m5v8ryc2Qwgbpump",
+   "dex": "pumpswap",
+   "age_checkpoint_h": 72,
+   "liquidity_usd": 1341,
+   "fdv_usd": 1290,
+   "vol_h24": 20,
+   "tx_h24": 86,
+   "launch_liquidity_usd": 13536,
+   "mint_authority_live": false,
+   "freeze_authority_live": false,
+   "top10_pct": null,
+   "dev_holding_pct": 78.93
+  },
+  {
    "symbol": "Trapcity",
    "name": "Soulja Boy: Trapcity",
    "pool": "Dn4jYqA5cmp8R2LrPn5fJBtKQMumRsbDkCNPbpUrZYkk",
@@ -749,23 +766,6 @@
    "freeze_authority_live": false,
    "top10_pct": 100.0,
    "dev_holding_pct": 12.49
-  },
-  {
-   "symbol": "\ub208\uc0ac\ub78c",
-   "name": "Street Musician Snowman",
-   "pool": "DPp3PdPJQi5MeuBYXAGouFxwWqU6HShHdkzhNHZHS7aG",
-   "mint": "29HT2X8moHBKh3rNvcM2jNLpYe1g2vH7hNg9NBycpump",
-   "dex": "pump-fun",
-   "age_checkpoint_h": 24,
-   "liquidity_usd": 1538,
-   "fdv_usd": 1955,
-   "vol_h24": 2998,
-   "tx_h24": 124,
-   "launch_liquidity_usd": 1599,
-   "mint_authority_live": false,
-   "freeze_authority_live": false,
-   "top10_pct": 100.0,
-   "dev_holding_pct": 0.0
   }
  ]
 }
