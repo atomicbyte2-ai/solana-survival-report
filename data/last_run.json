@@ -1,7 +1,7 @@
 {
- "last_run_at": "2027-01-01T17:25:02Z",
+ "last_run_at": "2027-01-01T23:38:23Z",
  "source": "coingecko-pro",
- "new_pools": 199,
- "checks": 984,
- "seconds": 107.9
+ "new_pools": 200,
+ "checks": 1173,
+ "seconds": 113.9
 }
